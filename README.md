@@ -1,12 +1,12 @@
 # 🏠 Prediksi Harga Rumah California — Tugas Praktikum 10
 
 Aplikasi Streamlit untuk memprediksi **median harga rumah** (`MedHouseVal`) pada
-blok sensus di California berdasarkan dataset *California Housing*.
+blok sensus di California berdasarkan dataset _California Housing_.
 
 ## Deskripsi Proyek
 
 Model regresi dilatih untuk memprediksi nilai median harga rumah dari 6 atribut
-karakteristik wilayah. Seluruh proses *preprocessing* (imputasi + standardisasi)
+karakteristik wilayah. Seluruh proses _preprocessing_ (imputasi + standardisasi)
 dan model dibungkus dalam satu `Pipeline` scikit-learn lalu diserialisasi dengan
 `joblib`, sehingga aplikasi dapat menerima input mentah langsung dari pengguna.
 
@@ -19,13 +19,13 @@ dan model dibungkus dalam satu `Pipeline` scikit-learn lalu diserialisasi dengan
 
 ### Atribut yang Digunakan (6 dari 8)
 
-| Atribut     | Deskripsi                                    | Rentang       |
-|-------------|----------------------------------------------|---------------|
-| `MedInc`    | Median pendapatan rumah tangga (10 ribu USD) | 0,50 – 15,00  |
-| `HouseAge`  | Median umur rumah (tahun)                    | 1 – 52        |
-| `AveRooms`  | Rata-rata jumlah kamar per rumah             | 0,85 – 141,91 |
-| `AveOccup`  | Rata-rata jumlah penghuni per rumah          | 0,69 – 1243,3 |
-| `Latitude`  | Lintang                                      | 32,54 – 41,95 |
+| Atribut     | Deskripsi                                    | Rentang           |
+| ----------- | -------------------------------------------- | ----------------- |
+| `MedInc`    | Median pendapatan rumah tangga (10 ribu USD) | 0,50 – 15,00      |
+| `HouseAge`  | Median umur rumah (tahun)                    | 1 – 52            |
+| `AveRooms`  | Rata-rata jumlah kamar per rumah             | 0,85 – 141,91     |
+| `AveOccup`  | Rata-rata jumlah penghuni per rumah          | 0,69 – 1243,3     |
+| `Latitude`  | Lintang                                      | 32,54 – 41,95     |
 | `Longitude` | Bujur                                        | -124,35 – -114,31 |
 
 Atribut `AveBedrms` dan `Population` tidak digunakan karena kontribusinya paling
@@ -37,24 +37,24 @@ kecil terhadap performa model (diverifikasi melalui percobaan: R² 0,8453 dengan
 **HistGradientBoostingRegressor** (scikit-learn) — dipilih setelah membandingkan
 beberapa kandidat pada data uji:
 
-| Algoritma               | R² (data uji) | RMSE   |
-|-------------------------|---------------|--------|
-| LinearRegression        | 0,5823        | 0,7398 |
-| Ridge                   | 0,5823        | 0,7398 |
-| RandomForestRegressor   | 0,8082        | 0,5013 |
-| GradientBoostingRegressor | 0,7742      | 0,5440 |
-| **HistGradientBoosting** | **0,8453**   | **0,4502** |
+| Algoritma                 | R² (data uji) | RMSE       |
+| ------------------------- | ------------- | ---------- |
+| LinearRegression          | 0,5823        | 0,7398     |
+| Ridge                     | 0,5823        | 0,7398     |
+| RandomForestRegressor     | 0,8082        | 0,5013     |
+| GradientBoostingRegressor | 0,7742        | 0,5440     |
+| **HistGradientBoosting**  | **0,8453**    | **0,4502** |
 
 ### Metrik Evaluasi
 
-| Metrik          | Nilai              | Keterangan                    |
-|-----------------|--------------------|-------------------------------|
-| R² (data uji)   | 0,8453             | 84,5% variansi terjelaskan    |
-| RMSE            | 0,4502             | ≈ 45,0 ribu USD               |
-| MAE             | 0,2935             | ≈ 29,3 ribu USD               |
-| CV R² (5-fold)  | 0,8425 ± 0,0051    | konsisten, tidak overfitting  |
+| Metrik         | Nilai           | Keterangan                   |
+| -------------- | --------------- | ---------------------------- |
+| R² (data uji)  | 0,8453          | 84,5% variansi terjelaskan   |
+| RMSE           | 0,4502          | ≈ 45,0 ribu USD              |
+| MAE            | 0,2935          | ≈ 29,3 ribu USD              |
+| CV R² (5-fold) | 0,8425 ± 0,0051 | konsisten, tidak overfitting |
 
-*Pembagian data: 80% latih (16.512) / 20% uji (4.128), `random_state=42`.*
+_Pembagian data: 80% latih (16.512) / 20% uji (4.128), `random_state=42`._
 
 ### Versi Library
 
@@ -81,9 +81,6 @@ TugasPraktikum/
     ├── model_housing.pkl        # Pipeline (preprocessing + model) ~477 KB
     └── metadata.json            # Metrik & versi library saat pelatihan
 ```
-
-> Statistik lengkap dataset (deskriptif, korelasi, outlier, skewness) ada di
-> **[INFORMASI_DATASET.md](INFORMASI_DATASET.md)**.
 
 ## Cara Menjalankan
 
