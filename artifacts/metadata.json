@@ -1,0 +1,30 @@
+{
+  "nama_model": "HistGradientBoostingRegressor",
+  "target": "MedHouseVal",
+  "satuan_target": "ratusan ribu USD",
+  "fitur": [
+    "MedInc",
+    "HouseAge",
+    "AveRooms",
+    "AveOccup",
+    "Latitude",
+    "Longitude"
+  ],
+  "jumlah_data": 20640,
+  "metrik": {
+    "r2_test": 0.8453,
+    "rmse_test": 0.4502,
+    "mae_test": 0.2935,
+    "r2_cv_mean": 0.8425,
+    "r2_cv_std": 0.0051
+  },
+  "versi_library": {
+    "python": "3.13.5",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.0.5",
+    "numpy": "2.4.4",
+    "joblib": "1.6.0"
+  },
+  "random_state": 42,
+  "test_size": 0.2
+}
